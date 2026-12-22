@@ -8,10 +8,10 @@ import "./Blog.css";
 import posts from "../content/posts.json"; 
 
 // Your Medium username, without the @
-const MEDIUM_USERNAME = "Rinchhen Thing";
-const PROFILE = `https://medium.com/@thingrinchhen`;
+const MEDIUM_USERNAME = "thingrinchhen";
+const PROFILE = `https://medium.com/@${MEDIUM_USERNAME}`;
 const FEED = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(
-  `https://medium.com/feed/@thingrinchhen`
+  `https://medium.com/feed/@${MEDIUM_USERNAME}`
 )}`;
 
 function Blog() {
