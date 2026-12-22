@@ -6,7 +6,7 @@ const Github = () => {
   return (
     <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
       <h1 className="project-heading" style={{ paddingBottom: "20px" }}>
-        Days I <strong className="yellow">Code</strong>
+        My <strong className="yellow">Consistency</strong> So Far
       </h1>
       <GitHubCalendar
         username="RinchhenThing"  // 👈 replace with your GitHub username

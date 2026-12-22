@@ -6,9 +6,10 @@ const Type = () => {
         <Typewriter
           options={{
             strings: [
-              "Networking and Cybersecurity Enthusiast",
-              "Passionate IoT Developer",
-              "DevOps Learner | GitHub Actions Explorer"
+              "Aspiring Network Engineer",
+              "CCNA Candidate | Network Enthusiast",
+              "Exploring Network Automation",
+              "Linux & Open Source Enthusiast"
             ],
             autoStart: true,
             loop: true,

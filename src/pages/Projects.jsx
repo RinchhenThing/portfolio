@@ -3,70 +3,49 @@ import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "../components/Projects/ProjectCard";
 import Particle from "../components/Particle";
 
-const Projects = () => {
-  return (
-    <Container fluid className="project-section">
-      <Particle />
-      <Container>
-        <h1 className="project-heading text-center mb-3">
-          My <strong className="yellow">GitHub Projects</strong>
-        </h1>
-        <p style={{ color: "white" }} className="text-center mb-5">
-          These projects automatically fetch a short preview from their README files.
-        </p>
+const groups = [
+  {
+    title: "Networking",
+    projects: [
+      { title: "Site-to-Site VPN", repo: "site-to-site-vpn", tags: ["VPN", "Security"] },
+      { title: "University Network Design", repo: "University-Network-design", tags: ["Network Design"] },
+      { title: "Coffee Shop Network", repo: "coffee-shop-network-packet-tracer", tags: ["Packet Tracer"] },
+    ],
+  },
+  {
+    title: "DevOps & Other",
+    projects: [
+      { title: "Kubernetes Practice", repo: "Kubernetes-Practice-project", tags: ["Kubernetes"] },
+      { title: "mangoMan", repo: "mangoMan", tags: [] },
+    ],
+  },
+];
 
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-          <Col md={4} className="project-card">
-            <ProjectCard
-              title="mangoMan"
-              ghLink="https://github.com/RinchhenThing/mangoMan"
-              readmeUrl="https://raw.githubusercontent.com/RinchhenThing/mangoMan/main/README.md"
-            />
-          </Col>
+const Projects = () => (
+  <Container fluid className="project-section">
+    <Particle />
+    <Container>
+      <h1 className="project-heading text-center mb-3">
+        My <strong className="yellow">Projects</strong>
+      </h1>
+      <p style={{ color: "white" }} className="text-center mb-5">
+        Networking labs and designs first, plus a few other things I have built.
+      </p>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              title="CI Pipeline Practice"
-              ghLink="https://github.com/RinchhenThing/ci-pipeline-practice"
-              readmeUrl="https://raw.githubusercontent.com/RinchhenThing/ci-pipeline-practice/main/README.md"
-            />
-          </Col>
-
-          <Col md={4} className="project-card">
-            <ProjectCard
-              title="Obstacle Avoiding Car"
-              ghLink="https://github.com/RinchhenThing/Obstacle-Avoiding-Car"
-              readmeUrl="https://raw.githubusercontent.com/RinchhenThing/Obstacle-Avoiding-Car/main/README.md"
-            />
-          </Col>
-
-          <Col md={4} className="project-card">
-            <ProjectCard
-              title="Mini CI"
-              ghLink="https://github.com/RinchhenThing/mini_ci"
-              readmeUrl="https://raw.githubusercontent.com/RinchhenThing/mini_ci/main/README.md"
-            />
-          </Col>
-
-          <Col md={4} className="project-card">
-            <ProjectCard
-              title="Docker To-Do"
-              ghLink="https://github.com/RinchhenThing/Docker_todo"
-              readmeUrl="https://raw.githubusercontent.com/RinchhenThing/Docker_todo/main/README.md"
-            />
-          </Col>
-
-          <Col md={4} className="project-card">
-            <ProjectCard
-              title="Flask Prediction"
-              ghLink="https://github.com/RinchhenThing/flask-prediction"
-              readmeUrl="https://raw.githubusercontent.com/RinchhenThing/flask-prediction/main/README.md"
-            />
-          </Col>
-        </Row>
-      </Container>
+      {groups.map((group) => (
+        <div key={group.title} className="mb-5">
+          <h2 className="project-group-title">{group.title}</h2>
+          <Row className="g-4 justify-content-center">
+            {group.projects.map((project) => (
+              <Col md={6} lg={4} key={project.repo}>
+                <ProjectCard {...project} />
+              </Col>
+            ))}
+          </Row>
+        </div>
+      ))}
     </Container>
-  );
-};
+  </Container>
+);
 
 export default Projects;

@@ -1,0 +1,17 @@
+.project-group-title {
+  color: white;
+  font-size: 1.5rem;
+  text-align: left;
+  border-left: 4px solid #7500fa;
+  padding-left: 12px;
+  margin-bottom: 24px;
+}
+
+.project-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  border: 1px solid #7500fa;
+  border-radius: 20px;
+  padding: 2px 10px;
+  margin-right: 6px;
+}

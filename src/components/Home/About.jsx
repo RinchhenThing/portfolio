@@ -1,7 +1,7 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import Tilt from "react-parallax-tilt";
-import LaptopImg from "../../assets/home-main.svg";
+import LaptopImg from "../../assets/home-main.png";
 // import LaptopImg from "../../assets/home-main.svg?url";
 import { AiFillGithub, AiOutlineTwitter } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
@@ -17,27 +17,22 @@ const About = () => {
             </h1>
 
             <p className="home-about-body">
-              Hi, I’m <span className="yellow">Rinchhen Thing</span>, a passionate student at{" "}
-              <span className="yellow">Islington College, Nepal</span>, pursuing a degree in{" "}
-              <b className="yellow">Computer Networking and IT Security.</b>
+              Hi, I’m <span className="yellow">Rinchhen Thing</span>, a graduate in{" "}
+              <b className="yellow">Computer Networking and IT Security</b> from{" "}
+              <span className="yellow">Islington College, Nepal</span>.
               <br />
               <br />
-              I’m an aspiring <b className="yellow">Network Engineer</b> currently pursuing my{" "}
-              <b className="yellow">CCNA certification</b> to strengthen my skills in networking
-              technologies and infrastructure.
+              My focus is on <b className="yellow">Networking</b> and{" "}
+              <b className="yellow">IT / Technical support</b>: setting up and maintaining networks,
+              troubleshooting problems, and helping people get their technology working.
               <br />
               <br />
-              I also work as a <b className="yellow">DevOps Engineer</b> at{" "}
-              <b className="yellow">Brahmabytelab Pvt. Ltd.</b>, gaining hands-on experience in
-              automation, cloud deployment, and modern DevOps practices.
+              I’m currently pursuing my <b className="yellow">CCNA certification</b> to strengthen my
+              skills in networking technologies and infrastructure.
               <br />
               <br />
-              My goal is to bridge the gap between <b className="yellow">Network Engineering</b> and{" "}
-              <b className="yellow">DevOps</b>, focusing on security, scalability, and performance.
-              <br />
-              <br />
-              Besides that, I love exploring <b className="yellow">Web Development</b>,{" "}
-              <b className="yellow">AI</b>, and <b className="yellow">IoT</b>.
+              I’m looking to grow as a <b className="yellow">Network Engineer</b>, with attention to
+              security, reliability, and performance.
             </p>
           </Col>
 

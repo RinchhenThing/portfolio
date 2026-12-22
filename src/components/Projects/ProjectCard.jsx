@@ -1,53 +1,65 @@
 import React, { useEffect, useState } from "react";
 import { Card, Button, Spinner } from "react-bootstrap";
-import ReactMarkdown from "react-markdown";
+import { AiFillGithub } from "react-icons/ai";
+import "./ProjectCard.css";
 
-const ProjectCard = ({ title, ghLink, demoLink, readmeUrl }) => {
-  const [readmeSnippet, setReadmeSnippet] = useState("");
-  const [loading, setLoading] = useState(true);
+const USER = "RinchhenThing";
+const FALLBACK = "Open the repository on GitHub for details.";
+
+// Turn README markdown into a short plain-text preview
+const toPreview = (markdown) => {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^\s*#.*$/gm, " ")
+    .replace(/[*`>|]|-{3,}/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= 160) return text || FALLBACK;
+  return text.slice(0, 160).replace(/\s+\S*$/, "") + "…";
+};
+
+const ProjectCard = ({ title, repo, tags, demoLink }) => {
+  const [preview, setPreview] = useState(null);
 
   useEffect(() => {
-    fetch(readmeUrl)
-      .then((res) => res.text())
-      .then((data) => {
-        // Take only the first 200 characters
-        const snippet = data.substring(0, 200) + " ...";
-        setReadmeSnippet(snippet);
-        setLoading(false);
+    fetch(`https://raw.githubusercontent.com/${USER}/${repo}/HEAD/README.md`)
+      .then((res) => {
+        if (!res.ok) throw new Error("No README");
+        return res.text();
       })
-      .catch((err) => {
-        console.error("Error fetching README:", err);
-        setReadmeSnippet("⚠️ Unable to load README preview.");
-        setLoading(false);
-      });
-  }, [readmeUrl]);
+      .then((text) => setPreview(toPreview(text)))
+      .catch(() => setPreview(FALLBACK));
+  }, [repo]);
 
   return (
-    <Card className="project-card-view shadow-lg border-0 rounded-3 mb-4">
-      <Card.Body>
-        <Card.Title className="fw-bold text-center mb-3">{title}</Card.Title>
+    <Card className="project-card-view h-100">
+      <Card.Body className="d-flex flex-column text-start text-white p-4">
+        <Card.Title className="fw-bold mb-3">{title}</Card.Title>
 
-        {loading ? (
-          <div className="text-center my-3">
-            <Spinner animation="border" size="sm" /> Loading README...
-          </div>
-        ) : (
-          <Card.Text style={{ whiteSpace: "pre-wrap", color: "white" }}>
-            <ReactMarkdown>{readmeSnippet}</ReactMarkdown>
-          </Card.Text>
-        )}
+        <div className="mb-3">
+          {tags.map((tag) => (
+            <span key={tag} className="project-tag">{tag}</span>
+          ))}
+        </div>
 
-        <div className="d-flex justify-content-center mt-3">
-          <Button variant="outline-light" href={ghLink} target="_blank">
-            GitHub
+        <Card.Text>
+          {preview === null ? <Spinner animation="border" size="sm" /> : preview}
+        </Card.Text>
+
+        <div className="mt-auto pt-2">
+          <Button
+            variant="outline-light"
+            href={`https://github.com/${USER}/${repo}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <AiFillGithub /> View code
           </Button>
           {demoLink && (
-            <Button
-              variant="outline-warning"
-              href={demoLink}
-              target="_blank"
-              className="ms-2"
-            >
+            <Button variant="outline-light" href={demoLink} target="_blank" rel="noreferrer" className="ms-2">
               Demo
             </Button>
           )}
