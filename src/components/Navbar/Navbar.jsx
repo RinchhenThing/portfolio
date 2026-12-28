@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+iimport React, { useState } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
@@ -8,6 +8,7 @@ import {
   AiOutlineHome,
   AiOutlineFundProjectionScreen,
   AiOutlineContacts,
+  AiOutlineTool,
   AiOutlineRead // Added for Blog/Notes
 } from "react-icons/ai";
 import { GiSkills } from "react-icons/gi"
@@ -108,6 +109,17 @@ function NavBar() {
                 onClick={() => updateExpanded(false)}
               >
                 <AiOutlineContacts style={{ marginBottom: "2px" }} /> Contact Me
+              </Nav.Link>
+            </Nav.Item>
+
+            <Nav.Item>
+              <Nav.Link
+                href="https://services.thingrinchhen.com.np/"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => updateExpanded(false)}
+              >
+                <AiOutlineTool style={{ marginBottom: "2px" }} /> IT Services
               </Nav.Link>
             </Nav.Item>
           </Nav>
